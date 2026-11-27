@@ -11,3 +11,5 @@ afetadas_max: 5
 dia_media_execucoes: 3           # tempo estimado do dia completo: média das últimas N execuções concluídas (logs/painel/dia-*.log; no máximo 20)
 diagnosticos_manter: 10          # resumos guardados em logs/painel/diagnosticos/ ("O que mudou desde ontem")
 mercado_pregoes_linha: 7         # pregões na minilinha do Ibovespa (pastas saida/AAAA-MM-DD)
+coleta_entrega_normal: "08:35"   # hora normal da entrega da coleta; HH:MM ENTRE ASPAS
+suspeito_novo_dias: 30           # preço suspeito mais antigo que N dias corridos vira observação
