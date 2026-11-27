@@ -1,0 +1,425 @@
+{
+  "pacote": {
+    "versao_contrato": "1.0",
+    "gerado_em": "2026-11-24T08:35:25-03:00",
+    "dados_ate": "2026-11-24T08:00:00-03:00",
+    "data_referencia": "2026-11-24",
+    "pregao_previsto": "2026-11-24",
+    "pregao_base": "2026-11-23",
+    "valido_para_historico": true,
+    "modelo_versao": "xgb-2026-11",
+    "modelo_provisorio": false,
+    "universo": "composicao_historica",
+    "n_candidatas": 70,
+    "selo": "em_avaliacao",
+    "titulo": "5 ações com maior chance de superar o Ibovespa (experimento)",
+    "aviso_fixo": "Não constitui recomendação de investimento.",
+    "avisos": [],
+    "ranking": [
+      {
+        "posicao": 1,
+        "ticker": "TIMS3",
+        "chance": {
+          "valor": null,
+          "referencia_acaso": null,
+          "exibir": false,
+          "status": "calibracao_nao_conferida"
+        },
+        "motivos": [
+          {
+            "fator": "posicao_fechamento",
+            "valor": 0.08771800671922475,
+            "efeito": "ajudou",
+            "texto": "Fechou em 9% da faixa entre a mínima e a máxima do último pregão"
+          },
+          {
+            "fator": "mom_12_1",
+            "valor": -0.1588001677850681,
+            "efeito": "atrapalhou",
+            "texto": "Caiu 15,9% em 12 meses, sem contar o último mês (abaixo da média das ações)"
+          },
+          {
+            "fator": "mudanca_tom",
+            "valor": 0.6128466993644991,
+            "efeito": "ajudou",
+            "texto": "Tom das notícias melhor que o habitual da empresa"
+          }
+        ],
+        "noticias_usadas": [
+          "n672110",
+          "n671944",
+          "n671945"
+        ]
+      },
+      {
+        "posicao": 2,
+        "ticker": "VIVT3",
+        "chance": {
+          "valor": null,
+          "referencia_acaso": null,
+          "exibir": false,
+          "status": "calibracao_nao_conferida"
+        },
+        "motivos": [
+          {
+            "fator": "posicao_fechamento",
+            "valor": 0.19480706065365047,
+            "efeito": "ajudou",
+            "texto": "Fechou em 19% da faixa entre a mínima e a máxima do último pregão"
+          },
+          {
+            "fator": "mudanca_tom",
+            "valor": 0.2817327931370352,
+            "efeito": "ajudou",
+            "texto": "Tom das notícias melhor que o habitual da empresa"
+          },
+          {
+            "fator": "beta",
+            "valor": 0.6062693896498151,
+            "efeito": "ajudou",
+            "texto": "Beta 0,61: move-se bem menos que o Ibovespa"
+          }
+        ],
+        "noticias_usadas": [
+          "n672110",
+          "n671945",
+          "n670450",
+          "n671944"
+        ]
+      },
+      {
+        "posicao": 3,
+        "ticker": "BRAV3",
+        "chance": {
+          "valor": null,
+          "referencia_acaso": null,
+          "exibir": false,
+          "status": "calibracao_nao_conferida"
+        },
+        "motivos": [
+          {
+            "fator": "posicao_fechamento",
+            "valor": 0.0,
+            "efeito": "ajudou",
+            "texto": "Fechou em 0% da faixa entre a mínima e a máxima do último pregão"
+          },
+          {
+            "fator": "ret_idio_5d",
+            "valor": -0.11790829170360145,
+            "efeito": "atrapalhou",
+            "texto": "11,8% abaixo do esperado pelo Ibovespa nos últimos 5 pregões"
+          },
+          {
+            "fator": "ret_5d",
+            "valor": -0.1441379415577856,
+            "efeito": "atrapalhou",
+            "texto": "Caiu 14,4% nos últimos 5 pregões (abaixo da média das ações)"
+          }
+        ],
+        "noticias_usadas": [
+          "n670618",
+          "n670624",
+          "n670620",
+          "n670625",
+          "n670623",
+          "n670627",
+          "n670619",
+          "n672134",
+          "n671957",
+          "n670622",
+          "n671051",
+          "n670621",
+          "n670626"
+        ]
+      },
+      {
+        "posicao": 4,
+        "ticker": "BBDC3",
+        "chance": {
+          "valor": null,
+          "referencia_acaso": null,
+          "exibir": false,
+          "status": "calibracao_nao_conferida"
+        },
+        "motivos": [
+          {
+            "fator": "posicao_fechamento",
+            "valor": 0.22222339959592535,
+            "efeito": "ajudou",
+            "texto": "Fechou em 22% da faixa entre a mínima e a máxima do último pregão"
+          },
+          {
+            "fator": "noticias_dia_qtd",
+            "valor": 31.0,
+            "efeito": "ajudou",
+            "texto": "31 notícias no último pregão e na noite"
+          },
+          {
+            "fator": "mom_12_1",
+            "valor": 0.19759873282243667,
+            "efeito": "ajudou",
+            "texto": "Subiu 19,8% em 12 meses, sem contar o último mês (acima da média das ações)"
+          }
+        ],
+        "noticias_usadas": [
+          "n670492",
+          "n670495",
+          "n670493",
+          "n670508",
+          "n672090",
+          "n670499",
+          "n670497",
+          "n670501",
+          "n670503",
+          "n670490",
+          "n670489",
+          "n670521",
+          "n670525",
+          "n670451",
+          "n670526",
+          "n670506",
+          "n672105",
+          "n670527",
+          "n670509",
+          "n670491",
+          "n670498",
+          "n670529",
+          "n670507",
+          "n670528",
+          "n670504",
+          "n670523",
+          "n670500",
+          "n670505",
+          "n670494",
+          "n670453",
+          "n670520"
+        ]
+      },
+      {
+        "posicao": 5,
+        "ticker": "BBDC4",
+        "chance": {
+          "valor": null,
+          "referencia_acaso": null,
+          "exibir": false,
+          "status": "calibracao_nao_conferida"
+        },
+        "motivos": [
+          {
+            "fator": "posicao_fechamento",
+            "valor": 0.2857142857142857,
+            "efeito": "ajudou",
+            "texto": "Fechou em 29% da faixa entre a mínima e a máxima do último pregão"
+          },
+          {
+            "fator": "noticias_dia_qtd",
+            "valor": 31.0,
+            "efeito": "ajudou",
+            "texto": "31 notícias no último pregão e na noite"
+          },
+          {
+            "fator": "salto_abertura",
+            "valor": -0.005784520907258006,
+            "efeito": "ajudou",
+            "texto": "Abriu em queda de 0,6% no último pregão"
+          }
+        ],
+        "noticias_usadas": [
+          "n670492",
+          "n670495",
+          "n670493",
+          "n670508",
+          "n672090",
+          "n670499",
+          "n670497",
+          "n670501",
+          "n670503",
+          "n670490",
+          "n670489",
+          "n670521",
+          "n670525",
+          "n670451",
+          "n670526",
+          "n670506",
+          "n672105",
+          "n670527",
+          "n670509",
+          "n670491",
+          "n670498",
+          "n670529",
+          "n670507",
+          "n670528",
+          "n670504",
+          "n670523",
+          "n670500",
+          "n670505",
+          "n670494",
+          "n670453",
+          "n670520"
+        ]
+      }
+    ]
+  },
+  "interno": {
+    "modelo_arquivo": "xgb-2026-11.json",
+    "modelo_m1_arquivo": "xgb-m1-2026-11.json",
+    "sombra_modelo_1": [
+      "KLBN11",
+      "WEGE3",
+      "VIVT3",
+      "BBAS3",
+      "EMBJ3"
+    ],
+    "sombra_volatilidade": [
+      "KLBN11",
+      "PSSA3",
+      "TIMS3",
+      "ISAE4",
+      "BBSE3"
+    ],
+    "candidatos": [
+      "ABEV3",
+      "ALOS3",
+      "ASAI3",
+      "AURE3",
+      "AXIA3",
+      "AZZA3",
+      "B3SA3",
+      "BBAS3",
+      "BBDC3",
+      "BBDC4",
+      "BBSE3",
+      "BEEF3",
+      "BPAC11",
+      "BRAP4",
+      "BRAV3",
+      "CMIG4",
+      "CMIN3",
+      "COGN3",
+      "CPFE3",
+      "CPLE3",
+      "CSAN3",
+      "CSNA3",
+      "CYRE3",
+      "DIRR3",
+      "EGIE3",
+      "EMBJ3",
+      "ENEV3",
+      "ENGI11",
+      "EQTL3",
+      "FLRY3",
+      "GGBR4",
+      "GOAU4",
+      "HAPV3",
+      "HYPE3",
+      "IGTI11",
+      "ISAE4",
+      "ITSA4",
+      "ITUB4",
+      "KLBN11",
+      "LREN3",
+      "MBRF3",
+      "MGLU3",
+      "MOTV3",
+      "MRVE3",
+      "MULT3",
+      "NATU3",
+      "PETR3",
+      "PETR4",
+      "POMO4",
+      "PRIO3",
+      "PSSA3",
+      "RADL3",
+      "RAIL3",
+      "RDOR3",
+      "RENT3",
+      "SANB11",
+      "SBSP3",
+      "SUZB3",
+      "TAEE11",
+      "TIMS3",
+      "TOTS3",
+      "UGPA3",
+      "USIM5",
+      "VALE3",
+      "VAMO3",
+      "VBBR3",
+      "VIVA3",
+      "VIVT3",
+      "WEGE3",
+      "YDUQ3"
+    ],
+    "probabilidades": {
+      "ABEV3": 0.5081919431686401,
+      "ALOS3": 0.43315616250038147,
+      "ASAI3": 0.48210206627845764,
+      "AURE3": 0.4900287985801697,
+      "AXIA3": 0.46842917799949646,
+      "AZZA3": 0.3964933454990387,
+      "B3SA3": 0.480997771024704,
+      "BBAS3": 0.49917155504226685,
+      "BBDC3": 0.5176307559013367,
+      "BBDC4": 0.5175827741622925,
+      "BBSE3": 0.4793950617313385,
+      "BEEF3": 0.465117484331131,
+      "BPAC11": 0.4537297487258911,
+      "BRAP4": 0.47848066687583923,
+      "BRAV3": 0.5181304812431335,
+      "CMIG4": 0.4941827654838562,
+      "CMIN3": 0.4611204266548157,
+      "COGN3": 0.47568944096565247,
+      "CPFE3": 0.4988541007041931,
+      "CPLE3": 0.49404898285865784,
+      "CSAN3": 0.4363231360912323,
+      "CSNA3": 0.4381290376186371,
+      "CYRE3": 0.46328070759773254,
+      "DIRR3": 0.44729289412498474,
+      "EGIE3": 0.4796815812587738,
+      "EMBJ3": 0.49877017736434937,
+      "ENEV3": 0.46968457102775574,
+      "ENGI11": 0.47832775115966797,
+      "EQTL3": 0.4758734703063965,
+      "FLRY3": 0.4758678376674652,
+      "GGBR4": 0.49908339977264404,
+      "GOAU4": 0.483697772026062,
+      "HAPV3": 0.4627113938331604,
+      "HYPE3": 0.4926178455352783,
+      "IGTI11": 0.47923630475997925,
+      "ISAE4": 0.4878697395324707,
+      "ITSA4": 0.49622252583503723,
+      "ITUB4": 0.5055816769599915,
+      "KLBN11": 0.5026687383651733,
+      "LREN3": 0.46584340929985046,
+      "MBRF3": 0.4973064661026001,
+      "MGLU3": 0.4479757845401764,
+      "MOTV3": 0.4949067533016205,
+      "MRVE3": 0.45996251702308655,
+      "MULT3": 0.49276217818260193,
+      "NATU3": 0.4523460865020752,
+      "PETR3": 0.5046644806861877,
+      "PETR4": 0.48767176270484924,
+      "POMO4": 0.4547668695449829,
+      "PRIO3": 0.4781979024410248,
+      "PSSA3": 0.5102468132972717,
+      "RADL3": 0.48695826530456543,
+      "RAIL3": 0.45497259497642517,
+      "RDOR3": 0.4840888977050781,
+      "RENT3": 0.4671545922756195,
+      "SANB11": 0.4727820158004761,
+      "SBSP3": 0.49695056676864624,
+      "SUZB3": 0.4913453757762909,
+      "TAEE11": 0.48688918352127075,
+      "TIMS3": 0.5306203365325928,
+      "TOTS3": 0.4710279703140259,
+      "UGPA3": 0.46597039699554443,
+      "USIM5": 0.49004408717155457,
+      "VALE3": 0.504480242729187,
+      "VAMO3": 0.4379129111766815,
+      "VBBR3": 0.45641329884529114,
+      "VIVA3": 0.4720965325832367,
+      "VIVT3": 0.5268646478652954,
+      "WEGE3": 0.4942398965358734,
+      "YDUQ3": 0.4574594497680664
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "data_referencia": "2026-11-23",
+  "pregao_base": "2026-11-19",
+  "valido_para_historico": true,
+  "fechado_em": "2026-11-24T08:35:25-03:00",
+  "ranking": [
+    "CPLE3",
+    "PETR3",
+    "PETR4",
+    "SBSP3",
+    "MGLU3"
+  ],
+  "resultado": [
+    {
+      "ticker": "CPLE3",
+      "retorno": {
+        "valor": -0.009874892868593999,
+        "status": "ok"
+      },
+      "retorno_ibov": {
+        "valor": -0.009496562004135178,
+        "status": "ok"
+      },
+      "superou": false
+    },
+    {
+      "ticker": "PETR3",
+      "retorno": {
+        "valor": -0.03310714733681497,
+        "status": "ok"
+      },
+      "retorno_ibov": {
+        "valor": -0.009496562004135178,
+        "status": "ok"
+      },
+      "superou": false
+    },
+    {
+      "ticker": "PETR4",
+      "retorno": {
+        "valor": -0.03210684299681632,
+        "status": "ok"
+      },
+      "retorno_ibov": {
+        "valor": -0.009496562004135178,
+        "status": "ok"
+      },
+      "superou": false
+    },
+    {
+      "ticker": "SBSP3",
+      "retorno": {
+        "valor": 0.01279708872351093,
+        "status": "ok"
+      },
+      "retorno_ibov": {
+        "valor": -0.009496562004135178,
+        "status": "ok"
+      },
+      "superou": true
+    },
+    {
+      "ticker": "MGLU3",
+      "retorno": {
+        "valor": 0.09634146100350027,
+        "status": "ok"
+      },
+      "retorno_ibov": {
+        "valor": -0.009496562004135178,
+        "status": "ok"
+      },
+      "superou": true
+    }
+  ],
+  "acertos_dia": 2,
+  "acertos_top3": 0,
+  "resultado_incompleto": false,
+  "alvos_candidatos": {
+    "ABEV3": 1.0,
+    "ALOS3": 1.0,
+    "ASAI3": 1.0,
+    "AURE3": 0.0,
+    "AXIA3": 0.0,
+    "AZZA3": 1.0,
+    "B3SA3": 1.0,
+    "BBAS3": 1.0,
+    "BBDC3": 0.0,
+    "BBDC4": 1.0,
+    "BBSE3": 0.0,
+    "BEEF3": 1.0,
+    "BPAC11": 1.0,
+    "BRAP4": 1.0,
+    "BRAV3": 0.0,
+    "CMIG4": 0.0,
+    "CMIN3": 0.0,
+    "COGN3": 1.0,
+    "CPFE3": 0.0,
+    "CPLE3": 0.0,
+    "CSAN3": 1.0,
+    "CSNA3": 1.0,
+    "CYRE3": 1.0,
+    "DIRR3": 1.0,
+    "EGIE3": 0.0,
+    "EMBJ3": 0.0,
+    "ENEV3": 1.0,
+    "ENGI11": 1.0,
+    "EQTL3": 1.0,
+    "FLRY3": 1.0,
+    "GGBR4": 0.0,
+    "GOAU4": 1.0,
+    "HAPV3": 0.0,
+    "HYPE3": 0.0,
+    "IGTI11": 1.0,
+    "ISAE4": 1.0,
+    "ITSA4": 0.0,
+    "ITUB4": 1.0,
+    "KLBN11": 0.0,
+    "LREN3": 1.0,
+    "MBRF3": 0.0,
+    "MGLU3": 1.0,
+    "MOTV3": 1.0,
+    "MRVE3": 0.0,
+    "MULT3": 0.0,
+    "NATU3": 1.0,
+    "PETR3": 0.0,
+    "PETR4": 0.0,
+    "POMO4": 1.0,
+    "PRIO3": 0.0,
+    "PSSA3": 0.0,
+    "RADL3": 1.0,
+    "RAIL3": 1.0,
+    "RDOR3": 1.0,
+    "RENT3": 1.0,
+    "SANB11": 1.0,
+    "SBSP3": 1.0,
+    "SUZB3": 1.0,
+    "TAEE11": 0.0,
+    "TIMS3": 1.0,
+    "TOTS3": 1.0,
+    "UGPA3": 1.0,
+    "USIM5": 0.0,
+    "VALE3": 1.0,
+    "VAMO3": 1.0,
+    "VBBR3": 1.0,
+    "VIVA3": 0.0,
+    "VIVT3": 1.0,
+    "WEGE3": 0.0,
+    "YDUQ3": 0.0
+  },
+  "acertos_sombra_modelo_1": 4,
+  "acertos_sombra_volatilidade": 3
+}
