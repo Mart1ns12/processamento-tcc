@@ -37,8 +37,14 @@ _CHAVES_FASE1 = {
     "ipca_defasagem_max_meses",
     "eventos_retorno_suspeito",  # obrigatória; [] = nenhum evento
 }
+_CHAVES_OPCIONAIS_FASE1 = {"precos_indisponiveis_manual"}  # ausente = lista vazia
 _CHAVES_EVENTO = ("ticker", "datas", "motivo")
+_CHAVES_PRECO_MANUAL = ("ticker", "de", "ate", "motivo")
 _SETOR_EXCLUIR = ("acao", "empresa")
+AVISO_PRECOS_MANUAL = (
+    "Preços tratados como indisponíveis por decisão manual (fase1.precos_indisponiveis_manual): "
+    "{ticker} de {de} a {ate} ({motivo}). Cotação, retorno, volume e múltiplos desses pregões saem indisponíveis."
+)
 
 
 class ErroParametrosPrecos(Exception):
@@ -65,6 +71,9 @@ class ParametrosPrecos:
     eventos_retorno_suspeito: tuple[tuple[str, date], ...] = ()
     # mesmos eventos com o motivo (ticker, data, motivo), para o aviso e a ajuda; não entra nas chamadas de retornos_suspeitos
     motivos_eventos_suspeitos: tuple[tuple[str, date, str], ...] = ()
+    # lista manual temporária (fase1.precos_indisponiveis_manual): (ticker, de, ate, motivo); sai da leitura
+    # (`ler_insumos`) e vira "sem linha de preço" = indisponivel. O preço não é corrigido.
+    precos_indisponiveis_manual: tuple[tuple[str, date, date, str], ...] = ()
 
 
 def _inteiro_positivo(valor: object, onde: str) -> int:
@@ -123,12 +132,41 @@ def _eventos_retorno_suspeito(valor: object) -> tuple[tuple[str, date, str], ...
     return tuple(pares)
 
 
+def _precos_indisponiveis_manual(valor: object) -> tuple[tuple[str, date, date, str], ...]:
+    """Lista de `{ticker, de, ate, motivo}` → quádruplas (ticker, de, ate, motivo); levanta `ErroParametrosPrecos` se não bater."""
+    if not isinstance(valor, list):
+        raise ErroParametrosPrecos("fase1.precos_indisponiveis_manual deve ser uma lista")
+    entradas: list[tuple[str, date, date, str]] = []
+    for i, item in enumerate(valor):
+        onde = f"fase1.precos_indisponiveis_manual[{i}]"
+        if not isinstance(item, dict):
+            raise ErroParametrosPrecos(f"{onde} deve ser um mapeamento com ticker, de, ate e motivo (recebeu {item!r})")
+        faltantes = [c for c in _CHAVES_PRECO_MANUAL if c not in item]
+        if faltantes:
+            raise ErroParametrosPrecos(f"faltam chaves em {onde}: {faltantes}")
+        extras = sorted(set(item) - set(_CHAVES_PRECO_MANUAL))
+        if extras:
+            raise ErroParametrosPrecos(f"chave desconhecida em {onde}: {extras}")
+        ticker = item["ticker"]
+        if not isinstance(ticker, str) or not ticker.strip():
+            raise ErroParametrosPrecos(f"{onde}.ticker deve ser um texto não vazio (recebeu {ticker!r})")
+        de = _data_iso(item["de"], f"{onde}.de")
+        ate = _data_iso(item["ate"], f"{onde}.ate")
+        if de > ate:
+            raise ErroParametrosPrecos(f"{onde}: de ({de}) não pode ser depois de ate ({ate})")
+        motivo = item["motivo"]
+        if not isinstance(motivo, str) or not motivo.strip():
+            raise ErroParametrosPrecos(f"{onde}.motivo deve ser um texto não vazio (recebeu {motivo!r})")
+        entradas.append((ticker, de, ate, motivo))
+    return tuple(entradas)
+
+
 def carregar_parametros_precos(caminho: str | None = None) -> ParametrosPrecos:
     """Lê o bloco `fase1` (do caminho dado ou do parametros.yaml) e valida cada chave."""
     bloco = calendario.carregar_parametros(caminho).get("fase1")
     if not isinstance(bloco, dict):
         raise ErroParametrosPrecos("falta o bloco fase1 no arquivo de parâmetros")
-    desconhecidas = set(bloco) - _CHAVES_FASE1
+    desconhecidas = set(bloco) - _CHAVES_FASE1 - _CHAVES_OPCIONAIS_FASE1
     if desconhecidas:
         raise ErroParametrosPrecos(f"chave desconhecida no bloco fase1: {sorted(desconhecidas)}")
     faltantes = _CHAVES_FASE1 - set(bloco)
@@ -151,6 +189,7 @@ def carregar_parametros_precos(caminho: str | None = None) -> ParametrosPrecos:
         raise ErroParametrosPrecos(f"fase1.retorno_suspeito_max deve ser maior que zero (recebeu {maximo!r})")
 
     eventos = _eventos_retorno_suspeito(bloco["eventos_retorno_suspeito"])
+    manuais = _precos_indisponiveis_manual(bloco.get("precos_indisponiveis_manual", []))
     params = ParametrosPrecos(
         janelas=dict(janelas),
         volume_pregoes=_inteiro_positivo(bloco["volume_pregoes"], "fase1.volume_pregoes"),
@@ -170,6 +209,7 @@ def carregar_parametros_precos(caminho: str | None = None) -> ParametrosPrecos:
         ipca_defasagem_max_meses=_inteiro_positivo(bloco["ipca_defasagem_max_meses"], "fase1.ipca_defasagem_max_meses"),
         eventos_retorno_suspeito=tuple((t, d) for t, d, _ in eventos),
         motivos_eventos_suspeitos=eventos,
+        precos_indisponiveis_manual=manuais,
     )
     if params.beta_minimo > params.beta_pregoes:
         raise ErroParametrosPrecos(
@@ -181,6 +221,29 @@ def carregar_parametros_precos(caminho: str | None = None) -> ParametrosPrecos:
             f"fase1.setor_excluir deve ser \"acao\" ou \"empresa\" (recebeu {params.setor_excluir!r})"
         )
     return params
+
+
+def remover_precos_manuais(precos: pd.DataFrame, entradas) -> pd.DataFrame:
+    """Cópia de `precos` sem as linhas (ticker, data) com `de` <= data <= `ate` (inclusive) de cada entrada.
+
+    Sem linha = indisponivel; o preço não é corrigido (nada é multiplicado). Sem entradas, devolve `precos` como está.
+    A coluna `data` não muda de tipo: a normalização serve só para comparar.
+    """
+    if not entradas:
+        return precos
+    data = pd.to_datetime(precos["data"]).dt.normalize().to_numpy()
+    tickers = precos["ticker"].to_numpy()
+    sair = np.zeros(len(precos), dtype=bool)
+    for ticker, de, ate, _ in entradas:
+        sair |= (tickers == ticker) & (data >= np.datetime64(de)) & (data <= np.datetime64(ate))
+    return precos.loc[~sair].reset_index(drop=True)
+
+
+def avisos_precos_indisponiveis_manual(entradas, t) -> list[str]:
+    """Um aviso por entrada da lista manual já ativa em `t` (`de` <= t); sem entrada ativa, []."""
+    dia = pd.Timestamp(t).date()
+    return [AVISO_PRECOS_MANUAL.format(ticker=ticker, de=de.isoformat(), ate=ate.isoformat(), motivo=motivo)
+            for ticker, de, ate, motivo in entradas if de <= dia]
 
 
 @dataclass(frozen=True)

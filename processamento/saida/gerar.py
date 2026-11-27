@@ -25,7 +25,12 @@ from processamento.experimento.dataset import AVISO_SMLL_AUSENTE, DadosExperimen
 from processamento.experimento.parametros import carregar_parametros_experimento, carregar_parametros_treino
 from processamento.fatos.fundamentos import avisos_quantidade_suspeita_manual, carregar_parametros_fundamentos
 from processamento.fatos.multiplos import multiplos_diarios
-from processamento.fatos.precos import carregar_parametros_precos, mapas_cadastro, pares_do_painel
+from processamento.fatos.precos import (
+    avisos_precos_indisponiveis_manual,
+    carregar_parametros_precos,
+    mapas_cadastro,
+    pares_do_painel,
+)
 from processamento.rotina import checagem as checagem_diaria
 from processamento.rotina.parametros import ParametrosChecagem
 from processamento.saida import contrato, pacote_noticias, pacote_series, pacotes_experimento, pacotes_fatos
@@ -201,6 +206,7 @@ def gerar(d: date, *, ler=None, pasta_saida: Path | None = None, pasta_modelos: 
     if aviso_suspeitos is not None:
         avisos.append(aviso_suspeitos)
     avisos.extend(avisos_quantidade_suspeita_manual(params_fund.quantidade_suspeita_manual, ins.t))
+    avisos.extend(avisos_precos_indisponiveis_manual(params_precos.precos_indisponiveis_manual, ins.t))
 
     # Cálculos compartilhados entre pacotes: calculados no primeiro uso; se falham, o pacote que usa vira aviso.
     @functools.cache

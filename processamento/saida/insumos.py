@@ -3,6 +3,7 @@
 Único módulo novo que lê o banco, e só pelas funções de `fontes.py` (nenhum SQL aqui). Recebe o
 leitor `ler` (conexão somente leitura, ou um leitor de teste). Cortes:
 - preços com `ate = D − 1 dia`; t = último pregão lido (`cal[-1]`);
+- preços sem os pregões de `fase1.precos_indisponiveis_manual` (sem linha = indisponivel; o calendário vem dos preços brutos);
 - balanços, proventos e índices até t (proventos sem unir as mudanças de ticker: `ligar_proventos` faz isso);
 - `balancos_resultado`: balanços até D − 1 dia, só para `dia_resultado` (entrega no fim de semana cai na noite de t);
 - documentos da CVM até D − 1 dia, como balancos_resultado.
@@ -19,6 +20,7 @@ import pandas as pd
 
 from processamento import calendario, fontes
 from processamento.exclusoes import Exclusoes, carregar_exclusoes
+from processamento.fatos.precos import ParametrosPrecos, carregar_parametros_precos, remover_precos_manuais
 from processamento.saida import contrato
 
 
@@ -49,8 +51,13 @@ class Insumos:
     emissores: pd.DataFrame | None = None   # v1-emissores_ticker (sem corte): CNPJ e tipo por período
 
 
-def ler_insumos(d: date, ler: Callable[..., pd.DataFrame], existe_composicao: bool | None = None) -> Insumos:
-    """Lê a coleta pelos cortes da seção 6 do plano. Sem nenhum pregão antes de D: `ErroSaida`."""
+def ler_insumos(d: date, ler: Callable[..., pd.DataFrame], existe_composicao: bool | None = None,
+                params_precos: ParametrosPrecos | None = None) -> Insumos:
+    """Lê a coleta pelos cortes da seção 6 do plano. Sem nenhum pregão antes de D: `ErroSaida`.
+
+    `params_precos` None → `carregar_parametros_precos()` (parametros.yaml). Só a lista manual de preços
+    indisponíveis usa os parâmetros aqui; o calendário continua vindo dos preços brutos.
+    """
     precos = fontes.ler_tabela("precos", ate=d - timedelta(days=1), ler=ler)
     cal = calendario.pregoes(precos)
     if not cal:
@@ -58,6 +65,9 @@ def ler_insumos(d: date, ler: Callable[..., pd.DataFrame], existe_composicao: bo
     t = cal[-1]
     if t >= d:
         raise ErroSaida(f"o último pregão lido ({t}) não é anterior a {d}")
+    if params_precos is None:
+        params_precos = carregar_parametros_precos()
+    precos = remover_precos_manuais(precos, params_precos.precos_indisponiveis_manual)
     mudancas = fontes.ler_mudancas(ler)
     noticias = fontes.ler_noticias(ate=calendario.corte_manha(d), ler=ler, com_url_resolvida=True)
     balancos_resultado = fontes.ler_tabela("balancos", ate=d - timedelta(days=1), ler=ler)

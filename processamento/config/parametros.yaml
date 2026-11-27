@@ -164,6 +164,14 @@ fase1:
       datas: ["2023-08-23"]
       motivo: "Cisão do Éxito, sem ajuste no preço"
     # NATU3 saiu em 03/11/2026: a coleta trouxe o histórico; os 4 dias de preço parado não existem mais
+  # Lista manual temporária (16/11/2026): pregões em que o preço da coleta está em escala errada. Na saída (pacotes)
+  # o ticker fica sem linha nesses dias (= indisponivel); o preço não é corrigido. Tirar quando a coleta corrigir.
+  # Chaves: ticker, de, ate, motivo. DATAS ENTRE ASPAS.
+  precos_indisponiveis_manual:
+    - ticker: RAIZ4
+      de: "2026-11-03"
+      ate: "2026-11-06"
+      motivo: "ajuste de desdobramento de 2,5016 da Yahoo só nesses pregões (degrau de +118% em 09/11)"
 # Fase 1: fundamentos e proventos (seções 5 e 6 da especificação; plano da etapa 4).
 fundamentos:
   # bancos, seguradoras e holdings (subsetor do v1-cadastro): margens, EBITDA e endividamento = nao_se_aplica.
